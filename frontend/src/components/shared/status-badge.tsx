@@ -11,13 +11,14 @@ import {
 type BadgeType = "assetStatus" | "assetCondition" | "booking" | "issue" | "maintenance";
 
 interface StatusBadgeProps {
-  status: string;
+  status?: string | null;
   type: BadgeType;
   className?: string;
 }
 
 export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, type, className }) => {
   const getBadgeStyle = () => {
+    if (!status) return "bg-slate-500/10 text-slate-400 border-slate-500/20";
     switch (type) {
       case "assetStatus":
         return getStatusColor(status);
@@ -35,6 +36,7 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, type, classNam
   };
 
   const getFormatLabel = () => {
+    if (!status) return "Unknown";
     // Format status string (e.g. UNDER_MAINTENANCE -> Under Maintenance)
     return status
       .replace(/_/g, " ")
